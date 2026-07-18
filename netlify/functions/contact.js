@@ -2,7 +2,20 @@
 import nodemailer from 'nodemailer'
 
 export async function handler(event) {
-    const { name, email, message } = JSON.parse(event.body)
+    if (event.httpMethod !== 'POST') {
+        return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) }
+    }
+
+    if (!event.body) {
+        return { statusCode: 400, body: JSON.stringify({ error: 'Missing request body' }) }
+    }
+
+    let name, email, message
+    try {
+        ({ name, email, message } = JSON.parse(event.body))
+    } catch {
+        return { statusCode: 400, body: JSON.stringify({ error: 'Invalid JSON' }) }
+    }
 
     if (!name || !email || !message) {
         return { statusCode: 400, body: JSON.stringify({ error: 'Missing required fields' }) }
@@ -24,6 +37,7 @@ export async function handler(event) {
 
         return { statusCode: 200, body: JSON.stringify({ success: true }) }
     } catch (err) {
-        return { statusCode: 500, body: JSON.stringify({ error: 'Something went wrong' }) }
+        console.error(err)
+        return { statusCode: 500, body: JSON.stringify({ error: 'Something went wrong sending the email' }) }
     }
 }
