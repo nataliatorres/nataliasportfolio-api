@@ -8,9 +8,8 @@
     "netlify-cli": "^26.2.0"
   },
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "netlify dev",
+    "dev": "netlify dev"
   },
   "repository": {
     "type": "git",
