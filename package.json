@@ -5,13 +5,14 @@
   "description": "",
   "main": "index.js",
   "devDependencies": {
+    "netlify-cli": "^26.2.0",
     "nodemon": "^3.1.14"
   },
   "scripts": {
-  "start": "node index.js",
-  "dev": "nodemon index.js",
-  "test": "echo \"Error: no test specified\" && exit 1"
-},
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/nataliatorres/nataliasportfolio-api.git"
@@ -24,9 +25,7 @@
   },
   "homepage": "https://github.com/nataliatorres/nataliasportfolio-api#readme",
   "dependencies": {
-    "cors": "^2.8.6",
     "dotenv": "^17.4.2",
-    "express": "^5.2.1",
     "nodemailer": "^9.0.3"
   }
 }
