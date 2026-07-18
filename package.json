@@ -5,8 +5,7 @@
   "description": "",
   "main": "index.js",
   "devDependencies": {
-    "netlify-cli": "^26.2.0",
-    "nodemon": "^3.1.14"
+    "netlify-cli": "^26.2.0"
   },
   "scripts": {
     "start": "node index.js",
